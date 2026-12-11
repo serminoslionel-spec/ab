@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rutina diaria</title>
+<style>
+:root{--bg:#000;--c1:#0C0C0C;--c2:#141414;--ln:#222;--ln2:#3a3a3a;--tx:#EDEDED;--mu:#888;--ok:#10B981;--ice:#8CC4E8;--mono:ui-monospace,"JetBrains Mono",SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:dark}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.mono,.tv{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.mu{color:var(--mu)}
+button{font:inherit;color:inherit;background:var(--c2);border:1px solid var(--ln);border-radius:8px;padding:8px 13px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+button:hover{border-color:var(--ln2)}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button.on{background:#fff;color:#000;border-color:#fff}
+.app{display:flex;height:100dvh}
+.side{width:216px;flex:none;border-right:1px solid var(--ln);padding:22px 12px;display:flex;flex-direction:column;gap:22px}
+.brand{font-weight:600;padding:0 12px;letter-spacing:-.01em}
+.navl{display:flex;flex-direction:column;gap:4px}
+.nb{display:flex;align-items:center;gap:12px;padding:10px 12px;border:0;background:none;color:var(--mu);text-align:left}
+.nb svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nb:hover{color:var(--tx);background:var(--c1)}
+.nb.on{color:#fff;background:var(--c2)}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:18px 28px 6px}
+h1{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.nt{padding:0 28px 8px;font-size:12px;color:var(--mu)}
+.views{flex:1;overflow-y:auto;padding:12px 28px 32px}
+.pg{max-width:880px;margin:0 auto}
+.in>*{animation:vin .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tk{animation:tk .3s ease-out}
+@keyframes tk{from{opacity:.25;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.card{background:var(--c1);border:1px solid var(--ln);border-radius:12px;padding:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03);transition:border-color .2s}
+.card:hover{border-color:var(--ln2)}
+.card h3{font-size:14px;font-weight:600;margin-bottom:12px}
+.g2{display:grid;gap:16px}
+@media(min-width:860px){.g2{grid-template-columns:1fr 1fr}.g2 .wide{grid-column:1/-1}}
+/* Ahora */
+.fx{display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+.clk{font-size:52px;line-height:1;letter-spacing:-.03em;font-weight:500}
+.fm{display:flex;flex-direction:column;gap:20px;align-items:center;width:100%}
+.ringw{position:relative;width:min(220px,60vw);aspect-ratio:1;flex:none}
+.ringw svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringw circle{fill:none;stroke-width:6}
+.rt{stroke:var(--c2)}.rp{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rv{font-size:30px;font-weight:500}
+.info{width:100%;text-align:left;min-width:0}
+.info h2{font-size:22px;font-weight:600;line-height:1.25;margin:8px 0 6px;letter-spacing:-.01em}
+.hd{display:flex;gap:12px;align-items:center;font-size:13px;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center}
+.live i{width:7px;height:7px;border-radius:50%;background:#fff;margin-right:7px;animation:pl 2s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}70%,100%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
+.cl{max-height:34vh;overflow:auto}
+.nx{margin-top:14px;font-size:13px}
+@media(min-width:860px){.fm{flex-direction:row;gap:48px;align-items:center}.ringw{width:260px}.cl{max-height:46vh}}
+/* checklist */
+.it{list-style:none;padding:0}
+.it label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.it input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin-top:1px;border:1px solid var(--ln2);border-radius:6px;background:var(--c2);position:relative;cursor:pointer;transition:background .2s,border-color .2s}
+.it input:checked{background:var(--ok);border-color:var(--ok)}
+.it input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #000;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.it input.pop{animation:pop .32s}
+@keyframes pop{40%{transform:scale(.8)}70%{transform:scale(1.12)}}
+.it span{background:linear-gradient(currentColor,currentColor) no-repeat 0 .85em/0 1px;transition:background-size .35s ease,color .35s}
+.it input:checked+span{background-size:100% 1px;color:var(--mu)}
+.it .hl{border-left:2px solid #fff;padding-left:12px;margin:6px 0;background:var(--c2);border-radius:0 6px 6px 0}
+/* chips y timers */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:9px 13px}
+.chip .tv{font-size:16px}
+.chip span{color:var(--mu);font-size:13px}
+.pb{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--ice)}
+.run{border-color:var(--ice)}.run .tv{color:var(--ice)}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tcard{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;text-align:left;border-radius:12px;background:var(--c2)}
+.tcard .tv{font-size:36px;line-height:1.1;font-weight:500}
+.tcard .ac{font-size:12px;color:var(--mu)}
+.tcard:last-child{grid-column:1/-1}
+/* agua */
+.wh{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.wh b{font-size:40px;font-weight:500;line-height:1}
+.gls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.gl{position:relative;aspect-ratio:3/4;padding:0;overflow:hidden;border-radius:6px 6px 14px 14px;border-color:var(--ln2)}
+.gl i{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--ice);opacity:.85;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.gl.f i{height:100%}
+.gl b{position:relative;font:12px var(--mono);color:var(--mu)}
+.gl.f b{color:#000}
+.sr{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.swt{width:48px;height:28px;padding:0;border-radius:14px;position:relative;flex:none}
+.swt::after{content:"";position:absolute;top:4px;left:4px;width:18px;height:18px;border-radius:50%;background:var(--mu);transition:transform .25s,background .25s}
+.swt.on{background:#fff}.swt.on::after{transform:translateX(20px);background:#000}
+/* timeline */
+.sh{font-size:13px;color:var(--mu);margin:22px 0 10px 4px}
+.tls{margin-left:7px;padding-left:22px;border-left:1px solid var(--ln);display:flex;flex-direction:column;gap:8px}
+.tl{position:relative;background:var(--c1);border:1px solid var(--ln);border-radius:12px;opacity:.55;transition:opacity .2s,border-color .2s}
+.tl::before{content:"";position:absolute;left:-30px;top:19px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:1px solid var(--ln2);transition:background .3s,border-color .3s}
+.tl:hover,.tl.o,.tl.act,.tl.dn{opacity:1}
+.tl:hover{border-color:var(--ln2)}
+.tl.act{border-color:#EDEDED}.tl.act::before{background:#fff;border-color:#fff;animation:pl 2s infinite}
+.tl.dn::before{background:var(--ok);border-color:var(--ok)}
+.th{display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:baseline;width:100%;border:0;background:none;text-align:left;padding:14px 16px;border-radius:12px}
+.tm{font-size:12px}.cn{font-size:12px;color:var(--mu)}.dn .cn{color:var(--ok)}
+.bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.o .bd{grid-template-rows:1fr}
+.bd>div{overflow:hidden;padding:0 16px 0 118px}
+.o .bd>div{padding-bottom:14px}
+.seg{display:flex;gap:4px;padding:4px;background:var(--c1);border:1px solid var(--ln);border-radius:10px;width:max-content;max-width:100%}
+.seg button{border:0;background:none;color:var(--mu)}
+.seg button.on{background:var(--c2);color:#fff;border:0}
+.dys{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.dys button{width:38px;padding:6px 0;text-align:center}
+/* progreso */
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.st .card{padding:14px}
+.st b{display:block;font-size:30px;font-weight:500;line-height:1.1;margin-top:4px}
+.bar{height:3px;background:var(--c2);border-radius:2px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .5s}
+.hm{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:4px;max-width:360px;margin:12px 0}
+.hm i{aspect-ratio:1;border-radius:3px;background:var(--c2)}
+.hm .l1{background:rgba(16,185,129,.28)}.hm .l2{background:rgba(16,185,129,.6)}.hm .l3{background:var(--ok)}
+.hm .fu{opacity:.3}.hm .td{outline:1px solid #fff;outline-offset:1px}
+.tr{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--ln)}
+.tr ul{padding-left:18px;margin-top:4px;color:var(--mu);font-size:14px}
+.toast{position:fixed;left:12px;right:12px;bottom:84px;max-width:440px;margin:0 auto;background:var(--c1);border:1px solid #EDEDED;border-radius:10px;padding:12px 14px;font-size:14px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s;z-index:9}
+.toast.s{opacity:1;transform:none}
+@media(min-width:860px){.toast{bottom:20px}}
+@media(max-width:859px){
+ .side{position:fixed;left:0;right:0;bottom:0;z-index:5;width:auto;flex-direction:row;border:0;border-top:1px solid var(--ln);background:rgba(0,0,0,.94);backdrop-filter:blur(12px);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .brand{display:none}.navl{flex-direction:row;flex:1}
+ .nb{flex:1;flex-direction:column;gap:3px;font-size:10.5px;padding:7px 2px;align-items:center;text-align:center}
+ .top,.nt,.views{padding-left:16px;padding-right:16px}
+ .top button{font-size:12px;padding:6px 9px}
+ .views{padding-bottom:92px}
+ .clk{font-size:44px}
+ .bd>div{padding-left:16px}.th{grid-template-columns:84px 1fr auto}
+ .tg{gap:8px}.tcard .tv{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <nav class="side"><div class="brand">Rutina</div><div id="nav" class="navl"></div></nav>
+ <main>
+  <header class="top"><div><h1 id="ttl"></h1><p id="dt" class="mu" style="font-size:13px"></p></div><div class="row"><button id="bn"></button><button id="bt">Probar aviso</button></div></header>
+  <p class="nt">Lavate las manos siempre también cada vez que vayas al baño.</p>
+  <div id="v" class="views"></div>
+ </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s);
+const m=t=>{const a=t.split(':');return +a[0]*60+ +a[1]};
+const DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const SH={0:'D',1:'L',2:'M',3:'X',4:'J',5:'V',6:'S'};
+const TL={120:'Cepillado de dientes',180:'Frío en ojeras',75:'Descanso calistenia',600:'Mascarilla de miel',20:'Descanso visual 20-20-20'};
+const B=(s,e,n,i,o)=>Object.assign({s,e,n,i},o||{});
+
+/* ---------- Rutina ---------- */
+const ST={
+ A:{n:'Lunes y Jueves',i:['Flexiones de brazos (variaciones)','Fondos en silla/banco','Pike push-ups','Planchas']},
+ B:{n:'Martes y Viernes',i:['Sentadillas','Zancadas','Sentadilla búlgara','Puente de glúteos a una pierna','Elevaciones de talones','Remo bajo mesa firme o dominadas']},
+ C:{n:'Miércoles · circuito de cuerpo completo',i:['Burpees','Mountain climbers','Sentadillas con salto','Planchas']}
+};
+const WE=[
+ B('09:00','09:05','Despertar y agua',['Tomá 1 vaso de agua (250–300 ml).']),
+ B('09:05','09:15','Cepillado (1/3) + manos + piel + ojeras + protector solar',['Cepillate 2 minutos (enjuague mínimo).','Lavate las manos con agua y jabón, lavate cara, orejas y cuello solo con agua fría/tibia, aplicá 2–3 minutos de frío en ojeras si las tenés marcadas y ponete CeraVe Loción Protectora Invisible Hidratante FPS 50.'],{t:[120,180]}),
+ B('09:15','09:45','Desayuno',['Lavate las manos antes de desayunar.','Tomá té o leche y comé 1 naranja (más 1 vaso de agua si querés).']),
+ B('09:45','12:30','Juegos y tiempo libre',['Jugá o descansá. Tomá 2 vasos de agua en este tramo.','Si salís al sol, reaplicá tu protector solar CeraVe cada 2 horas.'],{x:1,t:[20]}),
+ B('12:30','13:10','Almuerzo',['Lavate las manos antes de comer.','Comé solo sopa + 1 a 2 vasos de agua.']),
+ B('13:10','13:25','Cepillado de dientes (2/3)',['Cepillate 2 minutos (enjuague mínimo).'],{t:[120]}),
+ B('13:25','17:00','Edición tranquila / juegos / descanso',['Podés editar videos sin apuro o jugar (recordá la regla 20-20-20 cada 20 minutos de pantalla).','Sin entrenamiento de 2 horas (descanso muscular).','Tomá 2 vasos de agua.'],{x:1,t:[20]}),
+ B('17:00','17:30','Merienda',['Lavate las manos antes de merendar.','Fruta (banana o manzana) + yogur o huevos o frutos secos/tostadas + 1 vaso de agua.']),
+ B('17:30','18:00','Baño completo',['Duchate (jabón corporal solo en cuerpo y manos; solo agua en cara y cuello) y ponete ropa limpia antes de la noche.']),
+ B('18:00','21:00','Ocio / amigos / videos / gaming',['Disfrutá el fin de semana evitando excesos de azúcar o frituras.','Tomá 1 a 2 vasos de agua.']),
+ B('21:00','21:45','Cena',['Lavate las manos antes de cenar.','Verduras cocidas + proteína + carbohidrato + 1 vaso de agua.']),
+ B('22:45','23:05','Apagar pantallas, cepillado (3/3) y lavado de manos, cara y cuello',['Cepillate 2 minutos (enjuague mínimo), lavate las manos con agua y jabón y luego lavate cara y cuello solo con agua.','Tomá medio vaso de agua.'],{t:[120]}),
+ B('23:05','09:00','Dormir',['Acostate a las 23:05 y dormí hasta las 09:00.'])
+];
+function build(d){
+ if(d===0||d===6)return WE;
+ const w=d===3,s=w?ST.C:(d===2||d===5)?ST.B:ST.A;
+ return [
+ B('08:30','08:35','Despertar y agua',['Levantate de la cama y tomá 1 vaso de agua natural o fría (250–300 ml) de una sola vez.']),
+ B('08:35','08:40','Cepillado de dientes (1/3)',['Poné pasta dental del tamaño de una arveja en el cepillo.','Cepillate 2 minutos con movimientos suaves desde la encía hacia el borde del diente (por fuera, por dentro y en las muelas) y pasá el cepillo suave por la lengua.','Escupí la espuma y enjuagate apenas con un buche mínimo de agua.'],{t:[120]}),
+ B('08:40','08:50','Manos + piel (cara, orejas y cuello) + ojeras + protector solar',['Lavate las manos con agua y jabón durante 20–30 segundos antes de tocarte la cara.','Lavate la cara, orejas y cuello solo con agua fría o tibia (no uses tu jabón corporal en el rostro). Secate con toalla limpia dando toquecitos suaves, sin frotar.','Apoyá 2 cucharas frías (de la heladera) o un paño limpio con agua bien fría sobre las ojeras durante 2 a 3 minutos.','Aplicá una cantidad generosa de CeraVe Loción Protectora Invisible Hidratante FPS 50 en cara, orejas y cuello hasta que se absorba (todos los días, aunque esté nublado o estés adentro).'],{t:[180]}),
+ B('08:50','09:20','Desayuno',['Lavate las manos antes de preparar o agarrar tu comida.','Tomá té o leche y comé 1 naranja (más 1 vaso de agua si querés).']),
+ B('09:20','12:30','Gaming y tiempo libre',['Lavate las manos al empezar a jugar.','Jugá tranquilo en la mañana y evitá tocarte la cara.','Tomá 2 vasos de agua (500 ml en total) repartidos en este bloque.','Si picoteás algo, elegí bastones de zanahoria, tomates cherry o uvas frías (nada de gaseosas azucaradas, golosinas o ultraprocesados).'],{x:1,t:[20]}),
+ B('12:30','13:05','Almuerzo',['Lavate las manos antes de comer.','Comé solo sopa + 1 a 2 vasos de agua.']),
+ B('13:05','13:20','Cepillado de dientes (2/3)',['Esperá unos minutos tras comer y cepillate 2 minutos con la misma técnica suave.','Enjuagate apenas.'],{t:[120]}),
+ B('13:20','17:00','Edición de videos para YouTube (3h 40m)',['Lavate las manos al pasar del gaming a editar.','Editá, sincronizá audio, armá cortes y renderizá.','Cada 20 minutos, apartá la vista de la pantalla y mirá algo a más de 6 metros durante 20 segundos, pestañeando varias veces para descansar la vista y evitar marcar ojeras.','No te toques la cara ni apoyes las manos en mejillas, frente o boca.','Tomá 2 vasos de agua (500 ml en total) repartidos en este bloque.'],{x:1,t:[20]}),
+ B('17:00','17:20','Merienda pre-entreno',['Lavate las manos antes de merendar.','Comé 1 banana o 1 manzana + 1 yogur o 2–3 huevos o 1 puñado de frutos secos / maní sin sal o 1–2 tostadas con queso untable.','Tomá 1 vaso de agua.']),
+ B('17:20','17:35','Entrenamiento: movilidad y activación (15 min)',['Movilidad articular (cuello, hombros, muñecas, cadera, tobillos), jumping jacks y trote suave en el lugar.']),
+ B('17:35','18:10','Entrenamiento: fuerza, '+s.n+' (35 min)',['Fuerza con peso corporal, con descansos de 60–90 segundos entre series.'].concat(s.i,['Tomá pequeños sorbos de agua durante el entrenamiento.']),{t:[75]}),
+ B('18:10','18:22','Entrenamiento: cardio (12 min)',['Soga, skipping, desplazamientos laterales o sombra de boxeo.']),
+ B('18:22','18:30','Entrenamiento: elongación y respiración (8 min)',['Elongación y respiración lenta.','Tomá 1 vaso de agua al terminar.']),
+ B('18:30','19:00','Baño completo y cambio de ropa',['Duchate enseguida para lavar el sudor del cuerpo (usá tu jabón corporal solo en el cuerpo y las manos; en cara y cuello usá solo agua), y ponete ropa limpia y seca.']),
+ B('19:00','21:00','Tiempo libre / YouTube / descanso',['Relajate, mirá contenido o hacé pendientes livianos.','Tomá 1 vaso de agua.']),
+ B('21:00','21:45','Cena',['Lavate las manos antes de cenar.','Verduras cocidas o al horno (zapallo/calabaza, zapallito, brócoli, espinaca o acelga) con 1 cucharada de aceite de oliva o palta.','Proteína (pollo sin piel, carne vacuna magra, atún, huevos o legumbres).','Carbohidrato (papa, batata o arroz).','Tomá 1 vaso de agua.']),
+ B('21:45','22:15','Cierre del día',['Bajá el ritmo, ordená tus cosas y preparate para dormir.']),
+ B('22:15','22:30','Apagar pantallas y cepillado de dientes (3/3)',['Apagá PC, celular y TV.','Cepillate los dientes 2 minutos (pasta del tamaño de una arveja, movimientos suaves, lengua incluida y enjuague mínimo). Siempre antes de lavar la cara.'],{t:[120]}),
+ B('22:30','22:40','Lavado de manos, cara y cuello de noche + descanso',['Lavate las manos con agua y jabón y luego lavate la cara y el cuello solo con agua para retirar el protector solar y la transpiración del día.'].concat(w?['!Miércoles: aplicá una capa fina de miel pura en la cara limpia durante 10 minutos y enjuagá con abundante agua tibia.']:[],['Secate a toquecitos con toalla limpia y tomá medio vaso de agua.']),w?{t:[600]}:{}),
+ B('22:40','08:30','Dormir',['Acostate a las 22:40 (intentá dormir boca arriba o sin aplastar la cara contra la almohada; cambiá la funda cada 3–4 días) y dormí hasta las 08:30.'])
+ ];
+}
+
+/* ---------- Estado ---------- */
+const dkey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let S;try{S=JSON.parse(localStorage.getItem('rutina.v1'))||{}}catch(e){S={}}
+S.chk=S.chk||{};S.water=S.water||{};S.hist=S.hist||{};if(S.r2020===undefined)S.r2020=true;
+let DK=dkey();
+Object.keys(S.chk).forEach(k=>{if(k.indexOf(DK)!==0)delete S.chk[k]});
+const save=()=>{try{localStorage.setItem('rutina.v1',JSON.stringify(S))}catch(e){}};
+let tab='now',sel=new Date().getDay(),CI=-2,T=null,lastMk=null,oi=-1;const open=new Set();
+const ck=(d,bi,ii)=>DK+':'+d+':'+bi+':'+ii;
+const fmt=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),mi=Math.floor(s%3600/60),se=s%60;return (h?h+':'+String(mi).padStart(2,'0'):mi)+':'+String(se).padStart(2,'0')};
+function cur(bl,mn){for(let i=0;i<bl.length;i++){const s=m(bl[i].s),e=m(bl[i].e);if(e>s?(mn>=s&&mn<e):(mn>=s||mn<e))return i}return -1}
+function dg(el,s){if(!el||el._s===s)return;const o=el._s;el._s=s;if(!o||o.length!==s.length){el.innerHTML=[...s].map(c=>'<span>'+c+'</span>').join('');return}[...s].forEach((c,i)=>{if(c!==o[i]){const e=el.children[i];e.textContent=c;e.classList.remove('tk');void e.offsetWidth;e.classList.add('tk')}})}
+const cnt=(d,i,b)=>b.i.filter((_,j)=>S.chk[ck(d,i,j)]).length;
+const pct=d=>{let t=0,c=0;build(d).forEach((b,i)=>b.i.forEach((_,j)=>{t++;if(S.chk[ck(d,i,j)])c++}));return t?Math.round(c/t*100):0};
+const rec=()=>{S.hist[DK]=pct(new Date().getDay());save()};
+function items(d,i,b){return '<ul class="it">'+b.i.map((t,j)=>{const h=t[0]==='!',k=ck(d,i,j);return '<li class="'+(h?'hl':'')+'"><label><input type="checkbox" data-k="'+k+'"'+(S.chk[k]?' checked':'')+'><span>'+(h?t.slice(1):t)+'</span></label></li>'}).join('')+'</ul>'}
+function chips(a){return a&&a.length?'<div class="chips">'+a.map(s=>'<button class="chip" data-t="'+s+'"><b class="tv">'+fmt(s)+'</b><span>'+TL[s]+'</span><i class="pb"></i></button>').join('')+'</div>':''}
+
+/* ---------- Vistas ---------- */
+function vNow(){
+ const n=new Date(),d=n.getDay(),bl=build(d),nm=n.getHours()*60+n.getMinutes(),i=cur(bl,nm);CI=i;
+ let info;
+ if(i<0){const nx=bl.find(b=>m(b.s)>nm)||bl[0];info='<div class="hd mu">Entre bloques</div><h2>Sin bloque programado</h2><p class="mu">Sigue a las <span class="mono">'+nx.s+'</span>: '+nx.n+'.</p>'}
+ else{const b=bl[i],nx=bl[(i+1)%bl.length];info='<div class="hd"><span class="live"><i></i>En vivo</span><span class="mono mu">'+b.s+'–'+b.e+'</span><span class="mono cn" data-c="'+d+':'+i+'">'+cnt(d,i,b)+'/'+b.i.length+'</span></div><h2>'+b.n+'</h2><div class="cl">'+items(d,i,b)+'</div>'+chips(b.t)+'<p class="nx mu">Sigue: <span class="mono">'+nx.s+'</span> '+nx.n+'</p>'}
+ return '<div class="pg fx"><div><div id="clock" class="mono clk"></div><div class="mu" style="margin-top:6px">'+DN[d]+'</div></div><div class="fm"><div class="ringw"><svg viewBox="0 0 220 220"><circle class="rt" cx="110" cy="110" r="96"/><circle id="rg" class="rp" cx="110" cy="110" r="96" stroke-dasharray="603.2" stroke-dashoffset="603.2"/></svg><div class="rc"><div id="rem" class="mono rv"></div><div class="mu" style="font-size:12px">'+(i<0?'para el próximo':'restante')+'</div></div></div><div class="info">'+info+'</div></div></div>';
+}
+const secOf=b=>b.n.indexOf('Entrenamiento')===0?'Entrenamiento':m(b.s)<750?'Mañana':m(b.s)<1080?'Tarde':'Noche';
+function vRut(){
+ const n=new Date(),td=n.getDay(),bl=build(sel),idx=td===sel?cur(bl,n.getHours()*60+n.getMinutes()):-1,wk=sel>=1&&sel<=5;
+ if(oi!==sel){oi=sel;open.clear();if(idx>=0)open.add(idx)}
+ let h='<div class="pg"><div class="seg"><button data-g="w" class="'+(wk?'on':'')+'">Lunes a viernes</button><button data-g="e" class="'+(wk?'':'on')+'">Fin de semana</button></div><div class="dys">'+(wk?[1,2,3,4,5]:[6,0]).map(d=>'<button data-d="'+d+'" class="'+(d===sel?'on':'')+'" title="'+DN[d]+'">'+SH[d]+'</button>').join('')+'</div>';
+ ['Mañana','Tarde','Entrenamiento','Noche'].forEach(sc=>{
+  const l=bl.map((b,i)=>[b,i]).filter(x=>secOf(x[0])===sc);if(!l.length)return;
+  h+='<div class="sh">'+sc+'</div><div class="tls">'+l.map(x=>{const b=x[0],i=x[1],L=b.i.length,c=cnt(sel,i,b);
+   return '<article class="tl'+(i===idx?' act':'')+(c===L?' dn':'')+(open.has(i)?' o':'')+'" data-i="'+i+'"><button class="th" data-o="'+i+'"><span class="mono mu tm">'+b.s+'–'+b.e+'</span><span>'+b.n+'</span><span class="mono cn" data-c="'+sel+':'+i+'">'+c+'/'+L+'</span></button><div class="bd"><div>'+items(sel,i,b)+chips(b.t)+'</div></div></article>'}).join('')+'</div>'});
+ return h+'</div>';
+}
+function vAgua(){
+ const w=S.water[DK]||0;
+ return '<div class="pg g2"><section class="card"><h3>Agua</h3><div class="wh"><b class="mono" id="wn">'+w+'</b><span class="mu">vasos · <span class="mono" id="wm">'+w*250+'</span> ml</span></div><div class="gls">'+[0,1,2,3,4,5,6,7].map(i=>'<button class="gl'+(i<w?' f':'')+'" data-gi="'+i+'" aria-label="Vaso '+(i+1)+'"><i></i><b>'+(i+1)+'</b></button>').join('')+'</div><div class="row"><button data-w="-1" aria-label="Quitar un vaso">−</button><button data-w="1">+ vaso de 250 ml</button></div></section>'+
+ '<section class="card"><h3>Temporizadores</h3><div class="tg">'+[120,180,75,600,20].map(s=>'<button class="tcard" data-t="'+s+'"><span class="mu" style="font-size:13px">'+TL[s]+'</span><b class="tv">'+fmt(s)+'</b><span class="ac">Iniciar</span><i class="pb"></i></button>').join('')+'</div></section>'+
+ '<section class="card wide sr"><div><h3 style="margin:0">Regla 20-20-20</h3><p class="mu" style="font-size:13px">'+(S.r2020?'Automática: aviso cada 20 min en los bloques de pantalla.':'Manual: usá el temporizador de 0:20.')+'</p></div><button class="swt'+(S.r2020?' on':'')+'" data-r="1" role="switch" aria-checked="'+!!S.r2020+'" aria-label="Regla 20-20-20 automática"></button></section></div>';
+}
+function vProg(){
+ rec();
+ const n=new Date(),td=n.getDay(),p=pct(td),w=S.water[DK]||0,t0=new Date(n);t0.setHours(0,0,0,0);
+ let st=0,x=new Date(t0);if((S.hist[dkey(x)]||0)<80)x.setDate(x.getDate()-1);
+ while((S.hist[dkey(x)]||0)>=80){st++;x.setDate(x.getDate()-1)}
+ const s0=new Date(t0);s0.setDate(t0.getDate()-(t0.getDay()+6)%7-63);
+ let hm='';for(let k=0;k<70;k++){const y=new Date(s0);y.setDate(s0.getDate()+k);const key=dkey(y),v=S.hist[key];hm+='<i class="'+(y>t0?'fu ':'')+(v>=80?'l3':v>=40?'l2':v>0?'l1':'')+(key===DK?' td':'')+'" title="'+key+(v===undefined?'':' · '+v+'%')+'"></i>'}
+ const tb=build(td).filter(b=>b.n.indexOf('Entrenamiento')===0);
+ const wo=tb.length?tb.map(b=>'<div class="tr"><span class="mono mu">'+b.s+'–'+b.e+'</span><div><b>'+b.n.replace('Entrenamiento: ','')+'</b><ul>'+b.i.map(t=>'<li>'+t+'</li>').join('')+'</ul></div></div>').join('')+chips([75]):'<p class="mu">Hoy no hay entrenamiento: es día de descanso muscular.</p>';
+ return '<div class="pg"><div class="st"><div class="card"><span class="mu">Día completado</span><b class="mono">'+p+'%</b><div class="bar"><i style="width:'+p+'%"></i></div></div><div class="card"><span class="mu">Racha</span><b class="mono">'+st+'</b><span class="mu" style="font-size:12px">'+(st===1?'día':'días')+' seguidos</span></div><div class="card"><span class="mu">Agua hoy</span><b class="mono" style="color:var(--ice)">'+w*250+'</b><span class="mu" style="font-size:12px">ml</span></div></div>'+
+ '<section class="card" style="margin-bottom:16px"><h3>Últimas 10 semanas</h3><div class="hm">'+hm+'</div><p class="mu" style="font-size:12px">Cada cuadro es un día; verde pleno = 80 % o más de los pasos. Columnas de lunes a domingo.</p></section>'+
+ '<section class="card"><h3>Entrenamiento de hoy · '+DN[td]+'</h3>'+wo+'</section></div>';
+}
+const VW={now:vNow,rut:vRut,agua:vAgua,prog:vProg};
+const TABS=[['now','Ahora','<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/>'],['rut','Rutina','<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'],['agua','Agua y timers','<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>'],['prog','Progreso','<path d="M5 20V10M12 20V4M19 20v-7"/>']];
+$('#nav').innerHTML=TABS.map(t=>'<button class="nb" data-tab="'+t[0]+'"><svg viewBox="0 0 24 24">'+t[2]+'</svg><span>'+t[1]+'</span></button>').join('');
+function go(t,quiet){
+ tab=t;const v=$('#v');v.innerHTML=VW[t]();
+ if(!quiet){v.scrollTop=0;v.classList.remove('in');void v.offsetWidth;v.classList.add('in')}
+ document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+ $('#ttl').textContent=TABS.find(x=>x[0]===t)[1];head();live();updT();
+}
+function head(){
+ const p='Notification' in window?Notification.permission:'denied',b=$('#bn');
+ b.textContent=p==='granted'?'Avisos activos':p==='denied'?'Avisos bloqueados':'Activar avisos';
+ b.className=p==='granted'?'on':'';
+ $('#dt').textContent=new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+}
+function live(){
+ const n=new Date(),mn=n.getHours()*60+n.getMinutes(),ns=mn*60+n.getSeconds();
+ dg($('#clock'),n.toTimeString().slice(0,8));
+ const rg=$('#rg');if(!rg)return;
+ const bl=build(n.getDay()),i=cur(bl,mn);let rem,pr=0;
+ if(i>=0){const b=bl[i],st=m(b.s)*60;let en=m(b.e)*60,x=ns;if(en<=st)en+=86400;if(x<st)x+=86400;rem=en-x;pr=(x-st)/(en-st)}
+ else{const nx=bl.find(b=>m(b.s)>mn);rem=(nx?m(nx.s)*60:m(bl[0].s)*60+86400)-ns}
+ dg($('#rem'),fmt(rem));rg.style.strokeDashoffset=603.2*(1-pr);
+}
+function updC(){document.querySelectorAll('[data-c]').forEach(el=>{const a=el.dataset.c.split(':'),d=+a[0],i=+a[1],b=build(d)[i],c=cnt(d,i,b);el.textContent=c+'/'+b.i.length;const t=el.closest('.tl');if(t)t.classList.toggle('dn',c===b.i.length)})}
+function updW(){const w=S.water[DK]||0;document.querySelectorAll('.gl').forEach((g,i)=>g.classList.toggle('f',i<w));dg($('#wn'),String(w));dg($('#wm'),String(w*250))}
+
+/* ---------- Temporizadores ---------- */
+function startTimer(s){ctx();T=T&&T.s===s?null:{s,end:Date.now()+s*1000,label:TL[s]};updT()}
+function updT(){
+ document.querySelectorAll('[data-t]').forEach(el=>{
+  const s=+el.dataset.t,r=T&&T.s===s,tv=el.querySelector('.tv'),pb=el.querySelector('.pb'),ac=el.querySelector('.ac');
+  el.classList.toggle('run',!!r);dg(tv,fmt(r?(T.end-Date.now())/1000:s));
+  if(pb)pb.style.width=r?(100-(T.end-Date.now())/(T.s*10))+'%':'0';
+  if(ac)ac.textContent=r?'Cancelar':'Iniciar';
+ });
+}
+let AC;
+function ctx(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
+function beep(n){const c=ctx();if(!c)return;for(let i=0;i<(n||2);i++){const t=c.currentTime+i*.34,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=i%2?660:880;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.32)}}
+let tt;function toast(a,b){const e=$('#toast');e.innerHTML='<b>'+a+'</b>'+(b?'<div class="mu">'+b+'</div>':'');e.classList.add('s');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('s'),6000)}
+function notify(t,b,n){
+ toast(t,b);beep(n);
+ try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+ if('Notification' in window&&Notification.permission==='granted'){try{new Notification(t,{body:b,tag:t,silent:true})}catch(e){}}
+}
+async function askPerm(){
+ ctx();
+ if(!('Notification' in window)){toast('Avisos del sistema no disponibles','Este navegador no los soporta. Se usarán tono, vibración y aviso en pantalla.');return}
+ try{await Notification.requestPermission()}catch(e){}
+ head()
+}
+
+/* ---------- Motor de tiempo (cada segundo) ---------- */
+function tick(){
+ const n=new Date(),mn=n.getHours()*60+n.getMinutes();
+ if(dkey()!==DK){DK=dkey();sel=n.getDay();S.chk={};save();rec();go(tab,true)}
+ const mk=DK+mn;if(lastMk===null)lastMk=mk;
+ if(mk!==lastMk){
+  lastMk=mk;
+  build(n.getDay()).forEach(b=>{
+   const s=m(b.s),e=m(b.e);
+   if(s===mn){notify(b.n,(b.i.find(t=>t[0]==='!')||b.i[0]).replace(/^!/,'').slice(0,120),2)}
+   else if(b.x&&S.r2020&&mn>s&&mn<e&&(mn-s)%20===0){notify('Regla 20-20-20','Apartá la vista de la pantalla y mirá algo a más de 6 metros durante 20 segundos.',1)}
+  });
+ }
+ if(cur(build(n.getDay()),mn)!==CI&&(tab==='now'||tab==='rut'))go(tab,true);
+ live();
+ if(T&&T.end-Date.now()<=0){const l=T.label;T=null;notify('Temporizador terminado',l,3)}
+ updT();
+}
+
+/* ---------- Eventos ---------- */
+document.addEventListener('pointerdown',ctx,{once:true});
+document.addEventListener('change',e=>{
+ const i=e.target,k=i.dataset&&i.dataset.k;if(!k)return;
+ if(i.checked)S.chk[k]=1;else delete S.chk[k];
+ i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop');
+ save();rec();updC();
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab)go(d.tab);
+ else if(d.g){const td=new Date().getDay();sel=d.g==='w'?(td>=1&&td<=5?td:1):(td===0||td===6?td:6);go('rut',true)}
+ else if(d.d!==undefined){sel=+d.d;go('rut',true)}
+ else if(d.o!==undefined){const i=+d.o,a=b.closest('.tl');open.has(i)?open.delete(i):open.add(i);a.classList.toggle('o')}
+ else if(d.t!==undefined)startTimer(+d.t);
+ else if(d.r){S.r2020=!S.r2020;save();go('agua',true)}
+ else if(d.w!==undefined){S.water[DK]=Math.max(0,(S.water[DK]||0)+ +d.w);save();updW()}
+ else if(d.gi!==undefined){const i=+d.gi,w=S.water[DK]||0;S.water[DK]=w===i+1?i:i+1;save();updW()}
+});
+$('#bn').onclick=askPerm;
+$('#bt').onclick=()=>{ctx();notify('Aviso de prueba','Si ves esto y oís el tono, los avisos funcionan.',2)};
+rec();go('now');setInterval(tick,1000);
+</script>
+</body>
+</html>
